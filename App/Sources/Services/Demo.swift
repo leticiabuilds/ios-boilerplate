@@ -31,8 +31,8 @@ actor DemoSubscriptionService: SubscriptionService {
 
     func plans() -> [Plan] {
         [
-            Plan(id: "monthly", title: "Monthly", price: "$4.99"),
-            Plan(id: "annual", title: "Annual", price: "$29.99"),
+            Plan(id: "monthly", title: "Monthly", price: "$4.99", period: BillingPeriod(value: 1, unit: .month)),
+            Plan(id: "annual", title: "Annual", price: "$29.99", period: BillingPeriod(value: 1, unit: .year)),
         ]
     }
 

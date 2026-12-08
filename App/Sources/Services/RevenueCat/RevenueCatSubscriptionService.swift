@@ -21,7 +21,8 @@ struct RevenueCatSubscriptionService: SubscriptionService {
     func plans() async throws -> [Plan] {
         let packages = try await Purchases.shared.offerings().current?.availablePackages ?? []
         return packages.map {
-            Plan(id: $0.identifier, title: $0.storeProduct.localizedTitle, price: $0.storeProduct.localizedPriceString)
+            Plan(id: $0.identifier, title: $0.storeProduct.localizedTitle, price: $0.storeProduct.localizedPriceString,
+                 period: $0.storeProduct.subscriptionPeriod.map(BillingPeriod.init))
         }
     }
 
@@ -47,5 +48,17 @@ struct RevenueCatSubscriptionService: SubscriptionService {
     func logOut() async throws {
         guard !Purchases.shared.isAnonymous else { return }
         _ = try await Purchases.shared.logOut()
+    }
+}
+
+private extension BillingPeriod {
+    init(_ period: RevenueCat.SubscriptionPeriod) {
+        let unit: Unit = switch period.unit {
+        case .day: .day
+        case .week: .week
+        case .month: .month
+        case .year: .year
+        }
+        self.init(value: period.value, unit: unit)
     }
 }

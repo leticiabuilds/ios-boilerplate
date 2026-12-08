@@ -12,6 +12,8 @@ The folder must not exist or be empty. Other options: `--display-name`, `--team-
 
 ## 2. Accounts and keys
 
+- [ ] `app.config.yml`: `support_email`, `apple_team_id` and the other [settings](configuration.md)
+- [ ] `.env.dev` and `.env.prod`: `TERMS_URL`, `PRIVACY_URL` and the keys from the guides below
 - [ ] [Backend](backend.md): Supabase projects for dev and prod, `make deploy-backend`
 - [ ] [Sign in](sign-in.md): Apple and Google
 - [ ] [Subscriptions](subscriptions.md): App Store Connect products and RevenueCat
@@ -19,7 +21,7 @@ The folder must not exist or be empty. Other options: `--display-name`, `--team-
 - [ ] [Widgets](widgets.md): App Group
 - [ ] [Analytics](analytics.md): PostHog and Sentry
 - [ ] [Paid acquisition](ads.md), if you will advertise
-- [ ] `make doctor STRICT=1`
+- [ ] `make doctor`: 0 errors, and no warning about a service you use
 
 ## 3. Make it yours
 

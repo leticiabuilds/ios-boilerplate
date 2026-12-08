@@ -10,6 +10,8 @@ setup:
 	@command -v xcodegen >/dev/null || brew install xcodegen
 	@test -f .env.dev || cp .env.example .env.dev
 	@test -f .env.prod || cp .env.example .env.prod
+	@test -f .env.server.dev || cp .env.server.example .env.server.dev
+	@test -f .env.server.prod || cp .env.server.example .env.server.prod
 	@$(MAKE) --no-print-directory generate
 
 generate:

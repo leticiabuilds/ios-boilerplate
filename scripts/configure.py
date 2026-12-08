@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Turns app.config.yml and .env.<env> into Config/Generated.xcconfig."""
+import hashlib
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+PLACEHOLDER_ICON = "ee30a26562464a679322fcb61ee8f8ea55a76a272ede06f3be082d906dae0985"
 
 APP_KEYS = (
     "app_name", "display_name", "bundle_id", "apple_team_id", "url_scheme", "support_email", "paywall_mode", "login_required",
@@ -25,6 +28,11 @@ PATTERNS = {
 
 class ConfigError(Exception):
     pass
+
+
+def has_placeholder_icon():
+    icon = ROOT / "App" / "Resources" / "Assets.xcassets" / "AppIcon.appiconset" / "icon.png"
+    return icon.exists() and hashlib.sha256(icon.read_bytes()).hexdigest() == PLACEHOLDER_ICON
 
 
 def unquote(value):

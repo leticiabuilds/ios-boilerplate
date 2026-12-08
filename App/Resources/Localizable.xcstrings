@@ -49,6 +49,86 @@
         }
       }
     },
+    "Billed daily": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cobro diario"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cobrado diariamente"
+          }
+        }
+      }
+    },
+    "Billed every %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cobro cada %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cobrado a cada %@"
+          }
+        }
+      }
+    },
+    "Billed monthly": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cobro mensual"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cobrado mensalmente"
+          }
+        }
+      }
+    },
+    "Billed weekly": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cobro semanal"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cobrado semanalmente"
+          }
+        }
+      }
+    },
+    "Billed yearly": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cobro anual"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cobrado anualmente"
+          }
+        }
+      }
+    },
     "Check your connection and try again.": {
       "localizations": {
         "es": {
@@ -449,22 +529,6 @@
         }
       }
     },
-    "Open the App Store": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir el App Store"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir a App Store"
-          }
-        }
-      }
-    },
     "Open the app": {
       "localizations": {
         "es": {
@@ -477,6 +541,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abra o app"
+          }
+        }
+      }
+    },
+    "Open the App Store": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir el App Store"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir a App Store"
           }
         }
       }
@@ -669,6 +749,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Assinatura"
+          }
+        }
+      }
+    },
+    "Subscriptions renew automatically unless cancelled at least 24 hours before the period ends. Payment is charged to your Apple Account. Manage or cancel them in your Apple Account settings.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las suscripciones se renuevan automáticamente salvo que se cancelen al menos 24 horas antes de que termine el periodo. El pago se carga a tu Cuenta de Apple. Adminístralas o cancélalas en los ajustes de tu Cuenta de Apple."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As assinaturas são renovadas automaticamente, a menos que sejam canceladas pelo menos 24 horas antes do fim do período. O pagamento é cobrado na sua Conta Apple. Gerencie ou cancele nos ajustes da sua Conta Apple."
           }
         }
       }

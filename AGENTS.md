@@ -19,7 +19,7 @@ Start new iOS apps quickly, without configuring everything again. Keep it generi
    Required: `TERMS_URL`, `PRIVACY_URL` (to publish), `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `REVENUECAT_API_KEY`, and `GOOGLE_IOS_CLIENT_ID` when
    login is on. Optional: `POSTHOG_API_KEY`, `POSTHOG_HOST`, `SENTRY_DSN`, `META_APP_ID`,
    `META_CLIENT_TOKEN`, `TIKTOK_APP_ID`, `TIKTOK_ACCESS_TOKEN`.
-5. `.env.server.<env>` (copy `.env.server.example`).
+5. `.env.server.dev` and `.env.server.prod`, also made by `make setup`.
    To deploy: `SUPABASE_PROJECT_REF`, `REVENUECAT_WEBHOOK_SECRET`, `PUSH_SECRET`.
    Per feature: `APPLE_SIGNIN_KEY_ID` and `APPLE_SIGNIN_KEY_PATH` (required with Sign in with Apple, for
    account deletion), `APNS_KEY_ID` and `APNS_KEY_PATH` (push), `SUPABASE_SERVICE_ROLE_KEY` (`make push`),
@@ -27,7 +27,7 @@ Start new iOS apps quickly, without configuring everything again. Keep it generi
    `SENTRY_ORG`, `SENTRY_PROJECT`.
 6. Backend: `supabase login`, `make deploy-backend`, then the Vault secrets in
    [the backend guide](docs/guides/backend.md). Ask before deploying.
-7. `make doctor STRICT=1` lists what is still empty (optional keys included).
+7. `make doctor` lists what is still empty. `STRICT=1` also fails on optional keys you do not use.
 
 Keys and accounts belong to the person: ask them to fill the `.env` files themselves. Never ask for a
 secret in the chat, print it or commit it.
@@ -47,7 +47,7 @@ secret in the chat, print it or commit it.
 | `make push ARGS='...'` | queue a push. Without `--yes` it only counts recipients. Ask first |
 
 Before you finish: `make test` passes and `make doctor` reports 0 errors. Warnings about example or empty values are
-expected until the app is configured; `STRICT=1` is only for a configured app.
+expected until the app is configured.
 
 ## Rules
 

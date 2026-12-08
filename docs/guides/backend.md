@@ -21,7 +21,7 @@ Database, sign in, file storage and server functions. Use one Supabase project p
 
 1. Create a project at supabase.com.
 2. Put `SUPABASE_URL` in `.env.dev`, and the publishable key (`sb_publishable_...`) in `SUPABASE_ANON_KEY`.
-3. Copy `.env.server.example` to `.env.server.dev` and fill it in.
+3. Fill in `.env.server.dev` (`make setup` creates it).
 4. Run `supabase login`, check that `supabase projects list` shows your project (the CLI may be signed in to
    another account), then `make deploy-backend`.
 5. First deploy only, in the SQL editor, so that the schedule can call `send-push`:

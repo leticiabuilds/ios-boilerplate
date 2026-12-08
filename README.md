@@ -19,6 +19,7 @@ No account or API key is needed.
 | [Homebrew](https://brew.sh) | `make setup` uses it to install XcodeGen. |
 | `make`, `git`, `python3` | Included in Apple's developer tools. |
 | Internet on the first build | Swift packages are downloaded. |
+| Free disk space | Each app's `build/` folder takes about 6 GB. Delete it to get the space back. |
 
 The app targets iOS 18 or later. So far it has only been tested on the iOS 26.2 simulator.
 
@@ -100,11 +101,7 @@ that service off or simulated.
 
 ### 5. Server secrets: `.env.server.dev` and `.env.server.prod`
 
-```sh
-cp .env.server.example .env.server.dev
-```
-
-These are never compiled into the app.
+`make setup` creates both. They are never compiled into the app.
 
 | Key | Needed for |
 |---|---|
@@ -128,7 +125,7 @@ On the first deploy, also create the two Vault secrets described in the [backend
 ### 7. Check and run
 
 ```sh
-make doctor STRICT=1   # lists everything still empty, including optional keys
+make doctor   # 0 errors; the warnings list what is still empty or an example
 make run
 ```
 
@@ -136,8 +133,9 @@ To run on an iPhone, open `App.xcodeproj` in Xcode, choose the phone and press R
 
 ### 8. Publish
 
-Replace the icon, fill in `fastlane/metadata/`, then `make beta`. See [Publishing](docs/guides/release.md)
-and the [new app checklist](docs/guides/new-app.md).
+Replace the icon, then `make beta` for TestFlight. For the App Store, fill in the store texts in
+`fastlane/metadata/` and finish the listing in App Store Connect. [Publishing](docs/guides/release.md) has
+every step; also see the [new app checklist](docs/guides/new-app.md).
 
 ## What is inside
 
@@ -168,7 +166,7 @@ and the [new app checklist](docs/guides/new-app.md).
 | Auth SDKs | supabase-swift 2.55.8, GoogleSignIn 10.1.0, AuthenticationServices |
 | Analytics and crashes | PostHog 4.3.0, Sentry 9.36.1 |
 | Ads | Meta SDK 18.1.1, TikTok Business SDK 1.7.2 |
-| Tests | Swift Testing, XCUITest, pgTAP |
+| Tests | Swift Testing, pgTAP |
 | Tooling | Make, Python 3, fastlane |
 
 ## Folders

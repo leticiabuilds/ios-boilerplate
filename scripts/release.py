@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 import server_env
-from configure import ROOT, ConfigError, load_app_config, load_env
+from configure import ROOT, ConfigError, has_placeholder_icon, load_app_config, load_env
 
 REQUIRED_KEYS = ("TERMS_URL", "PRIVACY_URL", "SUPABASE_URL", "SUPABASE_ANON_KEY", "REVENUECAT_API_KEY")
 
@@ -27,6 +27,8 @@ def blockers(lane, app, env):
     for key, value in app.items():
         if "example.com" in value:
             found.append(f"app.config.yml: {key} is still the example")
+    if has_placeholder_icon():
+        found.append("the app icon is still the placeholder")
     if lane == "release":
         for text in sorted((ROOT / "fastlane" / "metadata").rglob("*.txt")):
             if text.read_text().strip() == "TODO":

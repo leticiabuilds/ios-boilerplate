@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
 """Reports what is broken (errors) or still on example values (warnings)."""
-import hashlib
 import re
 import shutil
 import sys
 
 import strings
-from configure import ROOT, ConfigError, load_app_config, load_env, parse
-
-PLACEHOLDER_ICON = "ee30a26562464a679322fcb61ee8f8ea55a76a272ede06f3be082d906dae0985"
+from configure import ROOT, ConfigError, has_placeholder_icon, load_app_config, load_env, parse
 
 errors, warnings = [], []
 
@@ -43,7 +40,7 @@ def check_publishing():
     for env in ("dev", "prod"):
         path = ROOT / f".env.server.{env}"
         if not path.exists():
-            warnings.append(f"{path.name} missing: copy .env.server.example")
+            warnings.append(f"{path.name} missing: run make setup")
             continue
         empty = [key for key, value in parse(path, "=").items() if not value]
         if empty:
@@ -52,8 +49,7 @@ def check_publishing():
     todo = sum(text.read_text().strip() == "TODO" for text in texts)
     if todo:
         warnings.append(f"fastlane/metadata: {todo} store texts are still TODO")
-    icon = ROOT / "App" / "Resources" / "Assets.xcassets" / "AppIcon.appiconset" / "icon.png"
-    if icon.exists() and hashlib.sha256(icon.read_bytes()).hexdigest() == PLACEHOLDER_ICON:
+    if has_placeholder_icon():
         warnings.append("the app icon is still the placeholder")
 
 

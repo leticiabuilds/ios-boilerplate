@@ -9,7 +9,8 @@ Nothing specific to one app or account is written in the code.
 1. Run `make setup`.
 2. Edit `app.config.yml`.
 3. Put your keys in `.env.dev` and `.env.prod`. See `.env.example`.
-4. Run `make doctor STRICT=1` until the only warnings left are about services you do not use.
+4. Run `make doctor` until the only warnings left are about services you do not use, and `app_store_id`
+   until the app exists in App Store Connect.
 
 ## Change
 

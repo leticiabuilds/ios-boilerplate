@@ -13,6 +13,14 @@ struct Plan: Identifiable, Equatable, Sendable {
     let id: String
     let title: String
     let price: String
+    /// `nil` for a purchase that does not renew.
+    var period: BillingPeriod?
+}
+
+struct BillingPeriod: Equatable, Sendable {
+    enum Unit: Sendable { case day, week, month, year }
+    let value: Int
+    let unit: Unit
 }
 
 /// What was bought, for ad attribution.

@@ -20,7 +20,10 @@ Purchases through RevenueCat, with a plain SwiftUI paywall. Plans come from the 
 
 ## Change
 
-- Design: `App/Sources/Features/Paywall/PaywallView.swift`.
+- Design: `App/Sources/Features/Paywall/PaywallView.swift`. Keep the price, the billing period, the renewal
+  terms, restore and the legal links visible: App Review requires them.
+- Free trial or introductory price: the template does not show it. If you add one, say on the paywall how
+  long it lasts and what is charged after it.
 - When it appears: `paywall_mode`.
 - Lock a feature: check `model.isSubscriber`. See `HomeView`.
 

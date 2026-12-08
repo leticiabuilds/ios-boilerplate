@@ -86,6 +86,9 @@ Started from [ios-boilerplate](https://github.com/leticiabuilds/ios-boilerplate)
                            "2. The app identity is already set. `make setup` creates `.env.dev` and `.env.prod`.\n")
     text = text.replace("- Never commit keys, real identifiers or personal data. Use example values.",
                         "- Never commit keys, secrets or other people's data.")
+    text = text.replace("- Native SwiftUI components only. No custom styling.",
+                        "- Prefer native SwiftUI components. The template has no visual identity: give this app its own.")
+    text = text.replace("[New app checklist]", "[Checklist for this app]")
     text = "".join(line for line in text.splitlines(True) if not line.startswith("| `make new-app"))
     agents.write_text(text)
 
@@ -104,7 +107,7 @@ def drop_new_app(target):
     makefile.write_text(text[:text.index("# make new-app ")].rstrip() + "\n")
     checklist = target / "docs" / "guides" / "new-app.md"
     text = replace_between(checklist.read_text(), "## 1. Create the copy", "## 2.", "")
-    for old, new in (("## 2.", "## 1."), ("## 3.", "## 2."), ("## 4.", "## 3."), ("## [", "## [")):
+    for old, new in (("## 2.", "## 1."), ("## 3.", "## 2."), ("## 4.", "## 3.")):
         text = text.replace(old, new)
     checklist.write_text(text.replace("## 5. [", "## 4. [").replace("# New app checklist", "# Checklist for this app"))
     recipes = target / "docs" / "agents" / "recipes.md"
@@ -166,7 +169,9 @@ def main():
     use_scheme(target, args["url_scheme"])
 
     supabase = target / "supabase" / "config.toml"
-    supabase.write_text(re.sub(r'^project_id = .*$', f'project_id = "{slug}"', supabase.read_text(), flags=re.M))
+    # From the bundle id, so two apps with the same name never share a local database.
+    local_id = args["bundle_id"].lower().replace(".", "-")[-40:].strip("-")
+    supabase.write_text(re.sub(r'^project_id = .*$', f'project_id = "{local_id}"', supabase.read_text(), flags=re.M))
     for env in ("dev", "prod"):
         text = (target / ".env.example").read_text()
         for key, value in links.items():
