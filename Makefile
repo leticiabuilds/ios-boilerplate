@@ -23,7 +23,9 @@ build: generate
 	$(XCODEBUILD) build
 
 test: generate
-	$(XCODEBUILD) test
+	@rm -rf build/TestResults.xcresult
+	@$(XCODEBUILD) -resultBundlePath build/TestResults.xcresult test; status=$$?; \
+		python3 scripts/test_summary.py; exit $$status
 
 run: build
 	@xcrun simctl boot '$(SIM)' 2>/dev/null || true

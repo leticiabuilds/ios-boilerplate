@@ -26,4 +26,4 @@ extension and `App/Shared` is compiled into both.
 | `Invalid app configuration` at launch | check `app.config.yml`, then `make generate` |
 | Simulator not found | `make test SIM="<name from xcrun simctl list devices>"` |
 | New file missing from the build | `make generate` |
-| `make test` only says `TEST FAILED` | `xcrun xcresulttool get test-results summary --path "$(ls -td build/Logs/Test/*.xcresult \| head -1)"` |
+| `make test` ends with `TEST FAILED` | the failing tests are listed below it; the details are in `build/TestResults.xcresult` |

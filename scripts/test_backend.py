@@ -43,7 +43,7 @@ def main():
                          shell=True, capture_output=True, text=True, check=True).stdout
     with tempfile.NamedTemporaryFile("w", suffix=".env") as env:
         env.write(f"REVENUECAT_WEBHOOK_SECRET={WEBHOOK_SECRET}\nPUSH_SECRET={PUSH_SECRET}\n"
-                  f"APNS_KEY_ID=TEST\nAPPLE_TEAM_ID=TEST\nAPPLE_BUNDLE_ID=com.example.boilerplate\n"
+                  f"APNS_KEY_ID=TEST\nAPPLE_TEAM_ID=TEST\nAPPLE_BUNDLE_ID=com.example.test\n"
                   f'APNS_PRIVATE_KEY="{key.strip().replace(chr(10), chr(92) + "n")}"\n')
         env.flush()
         server = subprocess.Popen(["supabase", "functions", "serve", "--env-file", env.name], cwd=ROOT,

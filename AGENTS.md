@@ -40,7 +40,7 @@ secret in the chat, print it or commit it.
 | `make generate [ENV=dev\|prod]` | regenerate config and Xcode project |
 | `make build` / `make test` / `make run` | build, test, run on a simulator (`SIM="iPhone 17"`) |
 | `make doctor [STRICT=1]` | report errors and example values |
-| `make test-backend` | database rules and functions, locally (Docker) |
+| `make test-backend` | database rules and functions, locally (Docker). Erases the local database |
 | `make deploy-backend [ENV=]` | deploy to the real project. Ask first |
 | `make new-app ARGS='...'` | create an app from this boilerplate |
 | `make beta` / `make release` | upload to Apple. Ask first |

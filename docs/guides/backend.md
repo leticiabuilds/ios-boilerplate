@@ -43,5 +43,6 @@ Leave `SUPABASE_URL` empty to run with demo data.
 
 ## Test
 
-`make test-backend` (needs Docker) runs the access rules and the functions locally. It leaves the local
-Supabase running: stop it with `supabase stop`.
+`make test-backend` (needs Docker) runs the access rules and the functions locally.
+**It erases the local database** of this project (`supabase db reset`); hosted projects are not touched.
+It leaves the local Supabase running: stop it with `supabase stop`.
