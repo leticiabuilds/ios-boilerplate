@@ -1,6 +1,8 @@
 # App settings. Not secret. One "key: value" per line, no nesting.
 # After editing, run: make generate
 app_name: Boilerplate
+# Name under the icon, when app_name is too long for it (about 12 characters fit). Empty uses app_name.
+display_name: ""
 bundle_id: com.example.boilerplate
 apple_team_id: ""
 url_scheme: boilerplate

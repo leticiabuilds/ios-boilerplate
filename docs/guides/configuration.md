@@ -9,13 +9,14 @@ Nothing specific to one app or account is written in the code.
 1. Run `make setup`.
 2. Edit `app.config.yml`.
 3. Put your keys in `.env.dev` and `.env.prod`. See `.env.example`.
-4. Run `make doctor STRICT=1` until it reports no warnings.
+4. Run `make doctor STRICT=1` until the only warnings left are about services you do not use.
 
 ## Change
 
 | Key in `app.config.yml` | Meaning |
 |---|---|
-| `app_name` | name under the icon |
+| `app_name` | name of the app |
+| `display_name` | name under the icon; empty uses `app_name` |
 | `bundle_id` | app identifier |
 | `apple_team_id` | Apple Developer team, needed to run on a device |
 | `url_scheme` | scheme for links such as `boilerplate://` |

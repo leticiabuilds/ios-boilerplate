@@ -8,8 +8,10 @@ Purchases through RevenueCat, with a plain SwiftUI paywall. Plans come from the 
 
 1. Accept the Paid Apps agreement and create the subscriptions in App Store Connect.
 2. In RevenueCat, add the app, the products, an offering and an entitlement named as `entitlement_id`.
-3. Put the public Apple key in `REVENUECAT_API_KEY`.
-4. Add a webhook to `https://<project-ref>.supabase.co/functions/v1/revenuecat-webhook`, with
+3. In App Store Connect (Users and Access > Integrations > In-App Purchase), generate an In-App Purchase
+   Key. In RevenueCat, upload its `.p8` file and the Issuer ID to the app. Without it purchases fail.
+4. Put the public Apple key in `REVENUECAT_API_KEY`.
+5. Add a webhook to `https://<project-ref>.supabase.co/functions/v1/revenuecat-webhook`, with
    `REVENUECAT_WEBHOOK_SECRET` as the Authorization header. Check which RevenueCat plan includes webhooks.
 
 **To try purchases before the products exist:** use the Test Store key of your RevenueCat project

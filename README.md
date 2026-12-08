@@ -50,7 +50,7 @@ The app targets iOS 18 or later. So far it has only been tested on the iOS 26.2 
 ```sh
 git clone https://github.com/leticiabuilds/ios-boilerplate.git
 cd ios-boilerplate
-make setup   # installs XcodeGen, creates .env.dev, generates the Xcode project
+make setup   # installs XcodeGen, creates the .env files, generates the Xcode project
 make test
 make run     # opens the app on the simulator
 ```
@@ -72,6 +72,7 @@ Do the next steps inside your app's folder, not in the boilerplate.
 | Key | Before publishing | What to put |
 |---|---|---|
 | `app_name`, `bundle_id` | **Required** | filled in by `new-app` |
+| `display_name` | Optional | short name under the icon, when `app_name` is long |
 | `apple_team_id` | **Required** (also to run on an iPhone) | Apple Developer team ID |
 | `support_email` | **Required** | where people ask for help |
 | `url_scheme` | Has a value | scheme of links such as `myapp://home` |
@@ -83,7 +84,7 @@ Do the next steps inside your app's folder, not in the boilerplate.
 
 ### 4. App keys: `.env.dev` and `.env.prod`
 
-`make setup` creates `.env.dev`. For production: `cp .env.example .env.prod`. An empty key leaves
+`make setup` creates both files if they are missing. An empty key leaves
 that service off or simulated.
 
 | Key | Needed? | Guide |

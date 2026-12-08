@@ -69,7 +69,7 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: $(APP_NAME)
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
         CFBundleLocalizations: [en, pt-BR, es]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
@@ -121,7 +121,7 @@ targets:
     info:
       path: Widgets/Info.plist
       properties:
-        CFBundleDisplayName: $(APP_NAME)
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         AppGroupID: group.$(APP_BUNDLE_ID)

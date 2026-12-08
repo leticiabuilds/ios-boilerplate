@@ -7,7 +7,7 @@ make new-app ARGS='--name "My App" --bundle-id com.company.myapp --dir ../my-app
 cd ../my-app && make setup && make test
 ```
 
-Other options: `--team-id`, `--url-scheme`, `--terms-url`, `--privacy-url`, `--support-email`,
+The folder must not exist or be empty. Other options: `--display-name`, `--team-id`, `--url-scheme`, `--terms-url`, `--privacy-url`, `--support-email`,
 `--paywall-mode`, `--login-required`.
 
 ## 2. Accounts and keys

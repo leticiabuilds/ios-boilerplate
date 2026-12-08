@@ -9,6 +9,7 @@ XCODEBUILD := xcodebuild -project App.xcodeproj -scheme App \
 setup:
 	@command -v xcodegen >/dev/null || brew install xcodegen
 	@test -f .env.dev || cp .env.example .env.dev
+	@test -f .env.prod || cp .env.example .env.prod
 	@$(MAKE) --no-print-directory generate
 
 generate:

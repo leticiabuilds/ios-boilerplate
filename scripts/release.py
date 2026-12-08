@@ -18,6 +18,8 @@ def blockers(lane, app, env):
     found += [f".env.prod: {key} is still the example" for key, value in env.items() if "example.com" in value]
     if env["REVENUECAT_API_KEY"].startswith("test_"):
         found.append(".env.prod: REVENUECAT_API_KEY is a Test Store key (release builds crash with it)")
+    if app["login_required"] == "true" and not env["GOOGLE_IOS_CLIENT_ID"]:
+        found.append(".env.prod: GOOGLE_IOS_CLIENT_ID is empty (the Google button would fail)")
     if app["bundle_id"].startswith("com.example."):
         found.append("app.config.yml: bundle_id is still the example")
     if not app["apple_team_id"]:
