@@ -1,0 +1,153 @@
+name: App
+options:
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: en
+configFiles:
+  Debug: Config/Generated.xcconfig
+  Release: Config/Generated.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    DEVELOPMENT_TEAM: $(APPLE_TEAM_ID)
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+packages:
+  Supabase:
+    url: https://github.com/supabase/supabase-swift
+    exactVersion: 2.55.8
+  GoogleSignIn:
+    url: https://github.com/google/GoogleSignIn-iOS
+    exactVersion: 10.1.0
+  RevenueCat:
+    url: https://github.com/RevenueCat/purchases-ios-spm
+    exactVersion: 5.107.0
+  PostHog:
+    url: https://github.com/PostHog/posthog-ios
+    exactVersion: 4.3.0
+  Sentry:
+    url: https://github.com/getsentry/sentry-cocoa
+    exactVersion: 9.36.1
+  Facebook:
+    url: https://github.com/facebook/facebook-ios-sdk
+    exactVersion: 18.1.1
+  TikTok:
+    url: https://github.com/tiktok/tiktok-business-ios-sdk
+    exactVersion: 1.7.2
+targets:
+  App:
+    type: application
+    platform: iOS
+    sources: [App/Sources, App/Shared, App/Resources]
+    dependencies:
+      - target: Widgets
+      - package: Supabase
+        product: Supabase
+      - package: GoogleSignIn
+        product: GoogleSignIn
+      - package: RevenueCat
+        product: RevenueCat
+      - package: PostHog
+        product: PostHog
+      - package: Sentry
+        product: Sentry
+      - package: Facebook
+        product: FacebookCore
+      - package: TikTok
+        product: TikTokBusinessSDK
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+    entitlements:
+      path: App/App.entitlements
+      properties:
+        com.apple.developer.applesignin: [Default]
+        com.apple.security.application-groups: [group.$(APP_BUNDLE_ID)]
+        aps-environment: development
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_NAME)
+        CFBundleLocalizations: [en, pt-BR, es]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        CFBundleURLTypes:
+          - CFBundleURLSchemes: [$(APP_URL_SCHEME)]
+          - CFBundleURLSchemes: [$(GOOGLE_REVERSED_CLIENT_ID)]
+        AppEnvironment: $(APP_ENVIRONMENT)
+        AppGroupID: group.$(APP_BUNDLE_ID)
+        NSCameraUsageDescription: Take a photo for your profile.
+        AppURLScheme: $(APP_URL_SCHEME)
+        AppTermsURL: $(TERMS_URL)
+        AppPrivacyURL: $(PRIVACY_URL)
+        AppSupportEmail: $(APP_SUPPORT_EMAIL)
+        AppPaywallMode: $(APP_PAYWALL_MODE)
+        AppLoginRequired: $(APP_LOGIN_REQUIRED)
+        AppEntitlementID: $(APP_ENTITLEMENT_ID)
+        AppSupabaseURL: $(SUPABASE_URL)
+        AppSupabaseKey: $(SUPABASE_ANON_KEY)
+        AppGoogleClientID: $(GOOGLE_IOS_CLIENT_ID)
+        AppRevenueCatKey: $(REVENUECAT_API_KEY)
+        AppPostHogKey: $(POSTHOG_API_KEY)
+        AppPostHogHost: $(POSTHOG_HOST)
+        AppSentryDSN: $(SENTRY_DSN)
+        AppMetaAppID: $(META_APP_ID)
+        AppMetaClientToken: $(META_CLIENT_TOKEN)
+        AppTikTokAppID: $(TIKTOK_APP_ID)
+        AppTikTokAccessToken: $(TIKTOK_ACCESS_TOKEN)
+        AppStoreID: $(APP_STORE_ID)
+        FacebookAutoLogAppEventsEnabled: false
+        FBSDKAutoLogProductImprovementEnabled: false
+        FBSDKAutoLogMetaDataEnabled: false
+        AppTrackingPrompt: $(APP_TRACKING_PROMPT)
+        NSUserTrackingUsageDescription: This helps us measure which ads bring people to the app.
+  Widgets:
+    type: app-extension
+    platform: iOS
+    sources: [Widgets, App/Shared, App/Resources/Localizable.xcstrings]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).widgets
+        TARGETED_DEVICE_FAMILY: "1"
+    entitlements:
+      path: Widgets/Widgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.$(APP_BUNDLE_ID)]
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        AppGroupID: group.$(APP_BUNDLE_ID)
+        AppURLScheme: $(APP_URL_SCHEME)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+  AppTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [AppTests]
+    dependencies:
+      - target: App
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  App:
+    build:
+      targets:
+        App: all
+        AppTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets: [AppTests]
+    archive:
+      config: Release

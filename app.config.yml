@@ -1,0 +1,16 @@
+# App settings. Not secret. One "key: value" per line, no nesting.
+# After editing, run: make generate
+app_name: Boilerplate
+bundle_id: com.example.boilerplate
+apple_team_id: ""
+url_scheme: boilerplate
+support_email: support@example.com
+# dismissible | hard | freemium
+paywall_mode: dismissible
+# true | false
+login_required: true
+entitlement_id: pro
+# Numeric Apple ID of the app in App Store Connect. Empty until the app is created there.
+app_store_id: ""
+# Tracking permission, only asked when Meta or TikTok keys exist: on_launch | after_onboarding | never
+tracking_prompt: after_onboarding

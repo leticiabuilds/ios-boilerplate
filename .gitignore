@@ -1,0 +1,28 @@
+# Secrets
+.env
+.env.*
+!.env.example
+!.env.server.example
+*.p8
+*.p12
+*.mobileprovision
+
+# Generated
+Config/Generated.xcconfig
+App/Info.plist
+App/App.entitlements
+Widgets/Info.plist
+Widgets/Widgets.entitlements
+*.xcodeproj
+build/
+DerivedData/
+xcuserdata/
+__pycache__/
+fastlane/report.xml
+fastlane/README.md
+*.ipa
+*.dSYM.zip
+
+.DS_Store
+supabase/.temp/
+supabase/.branches/
