@@ -22,4 +22,4 @@ Delete the `.task` that uses `ReviewPrompt` in `MainView`.
 ## Test
 
 With the app signed in: `xcrun simctl openurl "iPhone 17" <url_scheme>://profile`, using the simulator that
-runs the app (`booted` picks any of them when more than one is on).
+runs the app (`booted` picks any of them when more than one is on). iOS asks whether to open the app: tap Open.

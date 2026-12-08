@@ -10,7 +10,10 @@ demo keys, example values or the placeholder icon. `make release` also refuses `
 
 ## Set up
 
-1. Create the app in App Store Connect. Put its numeric Apple ID in `app_store_id`.
+1. In [Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources/identifiers/list),
+   register `<bundle_id>` (Sign in with Apple, Push Notifications, App Groups) and `<bundle_id>.widgets`
+   (App Groups), if they are not there yet. Both use the group `group.<bundle_id>`. Then create the app in
+   App Store Connect and put its numeric Apple ID in `app_store_id`.
 2. Create an App Store Connect API key. Set `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_PATH` in `.env.server.prod`.
 3. Sign in to your Apple account in Xcode once.
 4. `brew install fastlane`.

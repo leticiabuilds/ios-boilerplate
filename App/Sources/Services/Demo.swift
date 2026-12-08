@@ -30,9 +30,10 @@ actor DemoSubscriptionService: SubscriptionService {
     func isSubscriber() -> Bool { subscribed }
 
     func plans() -> [Plan] {
-        [
-            Plan(id: "monthly", title: "Monthly", price: "$4.99", period: BillingPeriod(value: 1, unit: .month)),
-            Plan(id: "annual", title: "Annual", price: "$29.99", period: BillingPeriod(value: 1, unit: .year)),
+        let bundle = AppLanguage.bundle(for: UserDefaults.standard.string(forKey: AppLanguage.key) ?? "")
+        return [
+            Plan(id: "monthly", title: String(localized: "Monthly", bundle: bundle), price: "$4.99", period: BillingPeriod(value: 1, unit: .month)),
+            Plan(id: "annual", title: String(localized: "Annual", bundle: bundle), price: "$29.99", period: BillingPeriod(value: 1, unit: .year)),
         ]
     }
 

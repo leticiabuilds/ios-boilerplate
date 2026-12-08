@@ -56,7 +56,8 @@ make test
 make run     # opens the app on the simulator
 ```
 
-Without keys the app runs in demo mode: login and purchases are simulated.
+Without keys the app runs in demo mode: login and purchases are simulated and kept in memory only, so after
+a restart you are signed out and not subscribed.
 
 ### 2. Create your app
 

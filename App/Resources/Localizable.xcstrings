@@ -33,6 +33,22 @@
         }
       }
     },
+    "Annual": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anual"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anual"
+          }
+        }
+      }
+    },
     "Automatic": {
       "localizations": {
         "es": {
@@ -429,6 +445,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gerenciar assinatura"
+          }
+        }
+      }
+    },
+    "Monthly": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensual"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensal"
           }
         }
       }

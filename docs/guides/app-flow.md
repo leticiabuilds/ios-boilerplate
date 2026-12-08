@@ -15,7 +15,9 @@ Get started → onboarding → paywall → login → Home and Profile.
 
 ## Set up
 
-Nothing to set up. UI text is written in English and translated to `pt-BR` and `es` in
+Nothing to set up. In demo mode (no keys), sign-in and purchases are forgotten when the app restarts.
+
+UI text is written in English and translated to `pt-BR` and `es` in
 `App/Resources/Localizable.xcstrings`.
 
 The app follows the phone's language. People can pick another one in Profile ("Automatic" goes back
